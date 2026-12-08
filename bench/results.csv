@@ -11,3 +11,9 @@ timestamp,phase,query,runs,median_ms,min_ms,max_ms,rows
 2026-12-08T11:54:27,idx1,q4a_yearly_nonsargable,7,40.42,40.15,40.75,1
 2026-12-08T11:54:28,idx1,q4b_yearly_sargable,7,32.09,31.4,32.6,1
 2026-12-08T11:54:28,idx1,q5_unpaid_orders,7,56.69,56.43,58.24,1000
+2026-12-08T12:02:35,idx1,q1_monthly_revenue,7,754.8,748.18,786.53,36
+2026-12-08T12:02:37,idx1,q2_top_products,7,261.1,260.02,263.12,60
+2026-12-08T12:02:37,idx1,q3_customer_history,7,0.95,0.92,1.04,20
+2026-12-08T12:02:37,idx1,q4a_yearly_nonsargable,7,40.13,40.0,40.26,1
+2026-12-08T12:02:37,idx1,q4b_yearly_sargable,7,32.13,31.75,32.53,1
+2026-12-08T12:02:38,idx1,q5_unpaid_orders,7,57.55,56.9,57.78,1000
