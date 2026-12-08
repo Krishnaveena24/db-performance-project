@@ -61,3 +61,19 @@ Verdict:  keep / drop, because ...
 | orders index size (MB) | | |
 | order_items index size (MB) | | |
 | Insert 10,000 orders (median ms) | | |
+
+
+### Change 1 - idx_orders_status_date (status, order_date)
+Note: first idx1 run (11:54) was before ANALYZE TABLE; using second run (12:02).
+
+Q2  326.53 -> 261.10 ms  (-20%)  index used for the date/status filter
+Q4A  52.88 ->  40.13 ms  (-24%)  
+Q4B  54.71 ->  32.13 ms  (-41%)  
+Q5   90.73 ->  57.55 ms  (-37%)  
+Q3    0.99 ->   0.95 ms  no meaningful change (index not relevant to Q3)
+Q1  604.62 -> 754.80 ms  (+25%, SLOWER)
+    New index NOT used by Q1. New statistics changed the join order:
+    regions -> customers (50,000) -> 50,000 lookups on orders via fk_ord_cust
+    instead of one sequential table scan. Same 99,147 rows kept, more work.
+    Index cannot serve Q1 alone because Q1 needs customer_id (not in index).
+Verdict: keep for Q2/Q4/Q5, but Q1 regression must be addressed (see Change 1b).
