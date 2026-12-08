@@ -77,3 +77,10 @@ Q1  604.62 -> 754.80 ms  (+25%, SLOWER)
     instead of one sequential table scan. Same 99,147 rows kept, more work.
     Index cannot serve Q1 alone because Q1 needs customer_id (not in index).
 Verdict: keep for Q2/Q4/Q5, but Q1 regression must be addressed (see Change 1b).
+
+### Change 1b - replaced idx1 with (status, order_date, customer_id)
+Q5  90.73 -> 31.51 ms (-65% vs baseline): customer_id now in index, covering
+Q1  604.62 -> 769.53 ms (+27% vs baseline): plan unchanged from idx1, new index
+    still not used. Conclusion: the regression is caused by the optimizer's
+    join order (customers first, 50,000 lookups on orders), not a missing column.
+Next: test with JOIN_ORDER hint to confirm the diagnosis.

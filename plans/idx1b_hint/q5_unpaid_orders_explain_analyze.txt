@@ -1,9 +1,9 @@
 EXPLAIN
--> Nested loop antijoin  (cost=4.58e+9 rows=45.8e+9) (actual time=171..205 rows=1000 loops=1)
-    -> Filter: ((o.`status` = 'COMPLETED') and (o.order_date >= TIMESTAMP'2025-10-01 00:00:00'))  (cost=22001 rows=104022) (actual time=0.134..9.51 rows=49440 loops=1)
-        -> Covering index range scan on o using idx_orders_status_date_cust over (status = 'COMPLETED' AND '2025-10-01 00:00:00' <= order_date)  (cost=22001 rows=104022) (actual time=0.133..6.02 rows=49440 loops=1)
-    -> Single-row index lookup on <subquery2> using <auto_distinct_key> (order_id=o.order_id)  (cost=89428..89428 rows=1) (actual time=0.00391..0.00391 rows=0.98 loops=49440)
-        -> Materialize with deduplication  (cost=89428..89428 rows=440249) (actual time=170..170 rows=441161 loops=1)
-            -> Filter: (p.order_id is not null)  (cost=45403 rows=440249) (actual time=0.446..42.3 rows=441161 loops=1)
-                -> Covering index scan on p using fk_pay_order  (cost=45403 rows=440249) (actual time=0.446..27 rows=441161 loops=1)
+-> Nested loop antijoin  (cost=4.58e+9 rows=45.8e+9) (actual time=168..202 rows=1000 loops=1)
+    -> Filter: ((o.`status` = 'COMPLETED') and (o.order_date >= TIMESTAMP'2025-10-01 00:00:00'))  (cost=22001 rows=104022) (actual time=0.142..9.86 rows=49440 loops=1)
+        -> Covering index range scan on o using idx_orders_status_date_cust over (status = 'COMPLETED' AND '2025-10-01 00:00:00' <= order_date)  (cost=22001 rows=104022) (actual time=0.141..6.4 rows=49440 loops=1)
+    -> Single-row index lookup on <subquery2> using <auto_distinct_key> (order_id=o.order_id)  (cost=89428..89428 rows=1) (actual time=0.00385..0.00385 rows=0.98 loops=49440)
+        -> Materialize with deduplication  (cost=89428..89428 rows=440249) (actual time=167..167 rows=441161 loops=1)
+            -> Filter: (p.order_id is not null)  (cost=45403 rows=440249) (actual time=0.459..39.7 rows=441161 loops=1)
+                -> Covering index scan on p using fk_pay_order  (cost=45403 rows=440249) (actual time=0.458..27.3 rows=441161 loops=1)
 
