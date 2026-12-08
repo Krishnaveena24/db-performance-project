@@ -1,0 +1,5 @@
+EXPLAIN
+-> Nested loop antijoin  (cost=81842 rows=102302) (actual time=1.37..64.1 rows=1000 loops=1)
+    -> Index range scan on o using idx_orders_status_date over (status = 'COMPLETED' AND '2025-10-01 00:00:00' <= order_date), with index condition: ((o.`status` = 'COMPLETED') and (o.order_date >= TIMESTAMP'2025-10-01 00:00:00'))  (cost=46036 rows=102302) (actual time=1.37..37.1 rows=49440 loops=1)
+    -> Covering index lookup on p using fk_pay_order (order_id=o.order_id)  (cost=0.25 rows=1) (actual time=503e-6..503e-6 rows=0.98 loops=49440)
+
