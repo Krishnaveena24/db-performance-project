@@ -1,0 +1,23 @@
++---------------------+-----------------------------+-------------------------------+
+| TABLE_NAME          | INDEX_NAME                  | cols                          |
++---------------------+-----------------------------+-------------------------------+
+| categories          | category_name               | category_name                 |
+| categories          | PRIMARY                     | category_id                   |
+| customers           | email                       | email                         |
+| customers           | fk_cust_region              | region_id                     |
+| customers           | PRIMARY                     | customer_id                   |
+| daily_sales_summary | PRIMARY                     | sales_date,region_id          |
+| order_items         | fk_oi_order                 | order_id                      |
+| order_items         | fk_oi_prod                  | product_id                    |
+| order_items         | PRIMARY                     | order_item_id                 |
+| orders              | fk_ord_cust                 | customer_id                   |
+| orders              | idx_orders_status_date_cust | status,order_date,customer_id |
+| orders              | PRIMARY                     | order_id                      |
+| payments            | fk_pay_order                | order_id                      |
+| payments            | PRIMARY                     | payment_id                    |
+| products            | fk_prod_cat                 | category_id                   |
+| products            | PRIMARY                     | product_id                    |
+| regions             | PRIMARY                     | region_id                     |
+| regions             | region_name                 | region_name                   |
+| seq                 | PRIMARY                     | n                             |
++---------------------+-----------------------------+-------------------------------+
