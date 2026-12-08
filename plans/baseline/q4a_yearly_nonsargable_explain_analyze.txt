@@ -1,0 +1,5 @@
+EXPLAIN
+-> Aggregate: count(0)  (cost=56035 rows=1) (actual time=71.6..71.6 rows=1 loops=1)
+    -> Filter: ((orders.`status` = 'COMPLETED') and (year(orders.order_date) = 2025))  (cost=51046 rows=49894) (actual time=0.0789..68.2 rows=198936 loops=1)
+        -> Table scan on orders  (cost=51046 rows=498940) (actual time=0.0777..38.6 rows=500000 loops=1)
+

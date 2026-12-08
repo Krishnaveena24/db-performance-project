@@ -1,0 +1,7 @@
+EXPLAIN
+-> Nested loop antijoin  (cost=104290 rows=498940) (actual time=73.7..99.2 rows=1000 loops=1)
+    -> Sort: o.order_date  (cost=50239 rows=498940) (actual time=73.7..74.7 rows=49440 loops=1)
+        -> Filter: ((o.`status` = 'COMPLETED') and (o.order_date >= TIMESTAMP'2025-10-01 00:00:00'))  (cost=50239 rows=498940) (actual time=0.0931..66.5 rows=49440 loops=1)
+            -> Table scan on o  (cost=50239 rows=498940) (actual time=0.0906..41.8 rows=500000 loops=1)
+    -> Covering index lookup on p using fk_pay_order (order_id=o.order_id)  (cost=0.25 rows=1) (actual time=455e-6..455e-6 rows=0.98 loops=49440)
+

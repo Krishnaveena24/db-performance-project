@@ -1,0 +1,7 @@
+timestamp,phase,query,runs,median_ms,min_ms,max_ms,rows
+2026-12-08T11:13:40,baseline,q1_monthly_revenue,7,604.62,595.2,610.68,36
+2026-12-08T11:13:43,baseline,q2_top_products,7,326.53,325.35,334.44,60
+2026-12-08T11:13:43,baseline,q3_customer_history,7,0.99,0.93,1.06,20
+2026-12-08T11:13:43,baseline,q4a_yearly_nonsargable,7,52.88,52.65,53.03,1
+2026-12-08T11:13:44,baseline,q4b_yearly_sargable,7,54.71,54.66,54.86,1
+2026-12-08T11:13:44,baseline,q5_unpaid_orders,7,90.73,90.56,94.43,1000
