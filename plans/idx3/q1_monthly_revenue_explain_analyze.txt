@@ -1,0 +1,13 @@
+EXPLAIN
+-> Group aggregate: count(distinct orders.order_id), sum(tmp_field)  (actual time=366..413 rows=36 loops=1)
+    -> Sort: r.region_name, sales_month  (actual time=365..372 rows=296629 loops=1)
+        -> Stream results  (cost=482343 rows=585571) (actual time=1.1..311 rows=296629 loops=1)
+            -> Nested loop inner join  (cost=482343 rows=585571) (actual time=1.09..263 rows=296629 loops=1)
+                -> Nested loop inner join  (cost=226687 rows=196008) (actual time=1.06..122 rows=99147 loops=1)
+                    -> Nested loop inner join  (cost=158084 rows=196008) (actual time=1.04..90.6 rows=99147 loops=1)
+                        -> Filter: ((o.`status` = 'COMPLETED') and (o.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (o.order_date < TIMESTAMP'2025-07-01 00:00:00'))  (cost=41456 rows=196008) (actual time=0.936..24.7 rows=99147 loops=1)
+                            -> Covering index range scan on o using idx_orders_status_date_cust over (status = 'COMPLETED' AND '2025-01-01 00:00:00' <= order_date < '2025-07-01 00:00:00')  (cost=41456 rows=196008) (actual time=0.932..15.6 rows=99147 loops=1)
+                        -> Single-row index lookup on c using PRIMARY (customer_id=o.customer_id)  (cost=0.495 rows=1) (actual time=573e-6..588e-6 rows=1 loops=99147)
+                    -> Single-row index lookup on r using PRIMARY (region_id=c.region_id)  (cost=0.25 rows=1) (actual time=229e-6..245e-6 rows=1 loops=99147)
+                -> Covering index lookup on oi using idx_oi_order_cover (order_id=o.order_id)  (cost=1.01 rows=2.99) (actual time=0.00107..0.00128 rows=2.99 loops=99147)
+
