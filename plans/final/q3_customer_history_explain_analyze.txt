@@ -1,0 +1,9 @@
+EXPLAIN
+-> Limit: 20 row(s)  (actual time=1.61..1.61 rows=20 loops=1)
+    -> Sort: o.order_date DESC, limit input to 20 row(s) per chunk  (actual time=1.61..1.61 rows=20 loops=1)
+        -> Table scan on <temporary>  (actual time=1.57..1.58 rows=173 loops=1)
+            -> Aggregate using temporary table  (actual time=1.57..1.57 rows=173 loops=1)
+                -> Nested loop inner join  (cost=400 rows=527) (actual time=0.222..1.22 rows=512 loops=1)
+                    -> Index lookup on o using idx_orders_cust_date (customer_id=42)  (cost=173 rows=173) (actual time=0.214..0.737 rows=173 loops=1)
+                    -> Covering index lookup on oi using idx_oi_order_cover (order_id=o.order_id)  (cost=1.01 rows=3.05) (actual time=0.00223..0.00256 rows=2.96 loops=173)
+
