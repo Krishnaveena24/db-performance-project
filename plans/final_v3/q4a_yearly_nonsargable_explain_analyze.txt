@@ -1,5 +1,5 @@
 EXPLAIN
--> Aggregate: count(0)  (cost=52801 rows=1) (actual time=107..107 rows=1 loops=1)
-    -> Filter: (year(orders.order_date) = 2025)  (cost=27836 rows=249653) (actual time=50.1..101 rows=198936 loops=1)
-        -> Covering index lookup on orders using idx_orders_status_date_cust (status='COMPLETED')  (cost=27836 rows=249653) (actual time=0.201..81.1 rows=400273 loops=1)
+-> Aggregate: count(0)  (cost=52830 rows=1) (actual time=106..106 rows=1 loops=1)
+    -> Filter: (year(orders.order_date) = 2025)  (cost=27851 rows=249789) (actual time=49.2..99.7 rows=198936 loops=1)
+        -> Covering index lookup on orders using idx_orders_status_date_cust (status='COMPLETED')  (cost=27851 rows=249789) (actual time=0.201..80.3 rows=400273 loops=1)
 

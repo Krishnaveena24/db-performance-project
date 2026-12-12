@@ -1,7 +1,7 @@
 EXPLAIN
--> Limit: 20 row(s)  (cost=131 rows=20) (actual time=0.103..0.106 rows=20 loops=1)
-    -> Index lookup on o using idx_orders_cust_date (customer_id=42) (reverse)  (cost=131 rows=173) (actual time=0.103..0.105 rows=20 loops=1)
+-> Limit: 20 row(s)  (cost=60.5 rows=20) (actual time=0.126..0.129 rows=20 loops=1)
+    -> Index lookup on o using idx_orders_cust_date (customer_id=42) (reverse)  (cost=60.5 rows=173) (actual time=0.125..0.128 rows=20 loops=1)
 -> Select #2 (subquery in projection; dependent)
-    -> Aggregate: sum((oi.quantity * oi.unit_price))  (cost=1.55 rows=1) (actual time=0.00391..0.00395 rows=1 loops=20)
-        -> Covering index lookup on oi using idx_oi_order_cover (order_id=o.order_id)  (cost=1.25 rows=2.94) (actual time=0.00284..0.00327 rows=2.75 loops=20)
+    -> Aggregate: sum((oi.quantity * oi.unit_price))  (cost=1.55 rows=1) (actual time=0.00415..0.00418 rows=1 loops=20)
+        -> Covering index lookup on oi using idx_oi_order_cover (order_id=o.order_id)  (cost=1.25 rows=2.99) (actual time=0.00316..0.00356 rows=2.75 loops=20)
 
