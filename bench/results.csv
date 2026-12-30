@@ -120,3 +120,11 @@ timestamp,phase,query,runs,median_ms,min_ms,max_ms,rows
 2026-12-30T19:04:36,final_v4,q5_unpaid_orders,7,60.54,60.22,60.78,1000
 2026-12-30T19:04:41,final_v4,q1c_monthly_revenue_hinted,7,666.09,665.34,670.29,36
 2026-12-30T19:04:41,final_v4,q3b_customer_history_rewrite,7,0.47,0.34,0.59,20
+2026-12-30T19:08:01,final_v5,q1_monthly_revenue,7,674.86,653.46,682.1,36
+2026-12-30T19:08:04,final_v5,q2_top_products,7,335.97,328.41,338.92,60
+2026-12-30T19:08:04,final_v5,q3_customer_history,7,1.21,1.19,1.36,20
+2026-12-30T19:08:04,final_v5,q4a_yearly_nonsargable,7,79.46,79.19,79.83,1
+2026-12-30T19:08:05,final_v5,q4b_yearly_sargable,7,63.44,63.29,63.61,1
+2026-12-30T19:08:05,final_v5,q5_unpaid_orders,7,58.7,58.51,59.37,1000
+2026-12-30T19:08:11,final_v5,q1c_monthly_revenue_hinted,7,661.45,658.04,663.81,36
+2026-12-30T19:08:11,final_v5,q3b_customer_history_rewrite,7,0.48,0.46,0.54,20
