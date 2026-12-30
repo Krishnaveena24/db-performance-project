@@ -1,5 +1,5 @@
 EXPLAIN
--> Aggregate: count(0)  (cost=75946 rows=1) (actual time=76.7..76.7 rows=1 loops=1)
-    -> Filter: ((orders.`status` = 'COMPLETED') and (orders.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (orders.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=51003 rows=249436) (actual time=0.221..70.7 rows=198936 loops=1)
-        -> Covering index range scan on orders using idx_orders_status_date_cust over (status = 'COMPLETED' AND '2025-01-01 00:00:00' <= order_date < '2026-01-01 00:00:00')  (cost=51003 rows=249436) (actual time=0.219..41.2 rows=198936 loops=1)
+-> Aggregate: count(0)  (cost=75946 rows=1) (actual time=76..76 rows=1 loops=1)
+    -> Filter: ((orders.`status` = 'COMPLETED') and (orders.order_date >= TIMESTAMP'2025-01-01 00:00:00') and (orders.order_date < TIMESTAMP'2026-01-01 00:00:00'))  (cost=51003 rows=249436) (actual time=0.227..70 rows=198936 loops=1)
+        -> Covering index range scan on orders using idx_orders_status_date_cust over (status = 'COMPLETED' AND '2025-01-01 00:00:00' <= order_date < '2026-01-01 00:00:00')  (cost=51003 rows=249436) (actual time=0.225..40.8 rows=198936 loops=1)
 

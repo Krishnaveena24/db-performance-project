@@ -1,6 +1,6 @@
 EXPLAIN
--> Nested loop antijoin  (cost=57678 rows=104022) (actual time=0.254..68.3 rows=1000 loops=1)
-    -> Filter: ((o.`status` = 'COMPLETED') and (o.order_date >= TIMESTAMP'2025-10-01 00:00:00'))  (cost=21270 rows=104022) (actual time=0.244..19 rows=49440 loops=1)
-        -> Covering index range scan on o using idx_orders_status_date_cust over (status = 'COMPLETED' AND '2025-10-01 00:00:00' <= order_date)  (cost=21270 rows=104022) (actual time=0.241..12 rows=49440 loops=1)
-    -> Covering index lookup on p using fk_pay_order (order_id=o.order_id)  (cost=0.25 rows=1) (actual time=911e-6..911e-6 rows=0.98 loops=49440)
+-> Nested loop antijoin  (cost=57678 rows=104022) (actual time=0.254..68.8 rows=1000 loops=1)
+    -> Filter: ((o.`status` = 'COMPLETED') and (o.order_date >= TIMESTAMP'2025-10-01 00:00:00'))  (cost=21270 rows=104022) (actual time=0.244..18.9 rows=49440 loops=1)
+        -> Covering index range scan on o using idx_orders_status_date_cust over (status = 'COMPLETED' AND '2025-10-01 00:00:00' <= order_date)  (cost=21270 rows=104022) (actual time=0.243..12 rows=49440 loops=1)
+    -> Covering index lookup on p using fk_pay_order (order_id=o.order_id)  (cost=0.25 rows=1) (actual time=923e-6..923e-6 rows=0.98 loops=49440)
 
