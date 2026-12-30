@@ -1,0 +1,9 @@
+EXPLAIN
+-> Nested loop antijoin  (cost=4.58e+9 rows=45.8e+9) (actual time=425..495 rows=1000 loops=1)
+    -> Filter: ((o.`status` = 'COMPLETED') and (o.order_date >= TIMESTAMP'2025-10-01 00:00:00'))  (cost=21270 rows=104022) (actual time=0.244..19.3 rows=49440 loops=1)
+        -> Covering index range scan on o using idx_orders_status_date_cust over (status = 'COMPLETED' AND '2025-10-01 00:00:00' <= order_date)  (cost=21270 rows=104022) (actual time=0.242..12.4 rows=49440 loops=1)
+    -> Single-row index lookup on <subquery2> using <auto_distinct_key> (order_id=o.order_id)  (cost=89429..89429 rows=1) (actual time=0.00953..0.00953 rows=0.98 loops=49440)
+        -> Materialize with deduplication  (cost=89429..89429 rows=440249) (actual time=424..424 rows=441161 loops=1)
+            -> Filter: (p.order_id is not null)  (cost=45404 rows=440249) (actual time=13.2..116 rows=441161 loops=1)
+                -> Covering index scan on p using fk_pay_order  (cost=45404 rows=440249) (actual time=13.2..91.5 rows=441161 loops=1)
+
