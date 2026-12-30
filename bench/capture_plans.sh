@@ -2,7 +2,7 @@
 # Save the execution plans of every query in sql/03_queries into plans/<phase>/
 # Usage (from the project folder):   bash bench/capture_plans.sh baseline
 #                                     bash bench/capture_plans.sh idx1
-# Needs the perf password in DB_PASS:  export DB_PASS='ChangeMe_123'
+# Needs the perf password in DB_PASS:  export DB_PASS='your-password'
 # Note: EXPLAIN ANALYZE really runs each query, so this takes a little while.
 
 PHASE="${1:-baseline}"
